@@ -1,0 +1,10 @@
+{
+  "name": "Route Memory",
+  "short_name": "Route Memory",
+  "description": "Record, save and retrace the paths you actually travelled.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#16302b",
+  "theme_color": "#16302b",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

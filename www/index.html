@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Route Memory</title>
+  <meta name="description" content="Record, save and retrace the paths you actually travelled.">
+  <meta name="theme-color" content="#16302b">
+  <!-- The app may only contact the two map hosts below. Your routes cannot be sent anywhere else. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com; img-src 'self' data: blob: https://tiles.openfreemap.org; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="map" aria-label="Map"></div>
+
+  <div class="map-tools">
+    <button id="locate" type="button" aria-label="Show my location" title="Show my location">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" class="solid"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+    </button>
+    <button id="buildings" type="button" aria-pressed="true" aria-label="Show buildings" title="Show buildings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l7-4v17M11 10l9 3v8M2 21h20M7.500 10v.01M7.500 14v.01M15.500 16v.01"/></svg>
+    </button>
+  </div>
+
+  <main id="panel">
+    <section id="screen-record">
+      <div class="status" role="status"><i id="dot"></i><span id="status-text"></span></div>
+      <dl class="stats" id="live-stats">
+        <div><dt>Time</dt><dd id="live-time">0:00</dd></div>
+        <div><dt>Distance</dt><dd id="live-distance">0 m</dd></div>
+        <div><dt>GPS accuracy</dt><dd id="live-accuracy">–</dd></div>
+      </dl>
+      <p id="hint" class="hint"></p>
+      <div class="actions">
+        <button id="start" class="primary" type="button">Start recording</button>
+        <button id="pause" type="button">Pause</button>
+        <button id="resume" class="primary" type="button">Resume</button>
+        <button id="stop" class="stop" type="button">Stop</button>
+      </div>
+      <div class="actions marks" id="marks">
+        <button id="note" type="button">Add note</button>
+        <button id="left" type="button">Building left</button>
+        <button id="right" type="button">Building right</button>
+      </div>
+    </section>
+
+    <section id="screen-routes" hidden>
+      <header>
+        <h1>My routes</h1>
+        <button id="import" class="quiet" type="button">Import</button>
+        <button id="backup" class="quiet" type="button">Back up all</button>
+        <input id="import-file" type="file" accept=".gpx,.geojson,.json,application/gpx+xml,application/geo+json,application/json" multiple hidden>
+      </header>
+      <input id="search" type="search" placeholder="Search by name" aria-label="Search routes by name" autocomplete="off">
+      <ul id="route-list"></ul>
+      <p id="route-empty" class="hint"></p>
+    </section>
+
+    <section id="screen-detail" hidden>
+      <header>
+        <button id="back" class="quiet" type="button">Back</button>
+        <h1 id="detail-name"></h1>
+      </header>
+      <div id="detail-view">
+        <p id="detail-date" class="hint"></p>
+        <dl class="stats">
+          <div><dt>Distance</dt><dd id="detail-distance"></dd></div>
+          <div><dt>Time</dt><dd id="detail-time"></dd></div>
+        </dl>
+        <p id="detail-gaps" class="hint"></p>
+        <div class="actions">
+          <button id="retrace" class="primary" type="button">Retrace this route</button>
+        </div>
+        <ul id="detail-marks"></ul>
+        <div class="actions small">
+          <button id="export-gpx" type="button">Export GPX</button>
+          <button id="export-geojson" type="button">Export GeoJSON</button>
+          <button id="rename" type="button">Rename</button>
+          <button id="delete" class="danger" type="button">Delete</button>
+        </div>
+      </div>
+      <div id="retrace-view" hidden>
+        <p id="guide" class="guide" role="status"></p>
+        <p id="guide-more" class="hint"></p>
+        <div class="actions">
+          <button id="reverse" type="button">Go the other way</button>
+          <button id="retrace-stop" class="stop" type="button">Stop retracing</button>
+        </div>
+      </div>
+    </section>
+
+    <nav>
+      <button data-screen="record" type="button">Record</button>
+      <button data-screen="routes" type="button">My routes</button>
+    </nav>
+  </main>
+
+  <div id="toast" role="alert" hidden></div>
+  <dialog id="dialog"><form method="dialog"></form></dialog>
+
+  <script src="vendor/pmtiles.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

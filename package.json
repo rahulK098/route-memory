@@ -1,0 +1,22 @@
+{
+  "name": "route-memory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Record, save and retrace the paths you actually travelled.",
+  "type": "module",
+  "dependencies": {
+    "maplibre-gl": "^6.22.0",
+    "pmtiles": "^4.5.0"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "playwright-core": "^1.66.0"
+  },
+  "scripts": {
+    "postinstall": "node scripts/copy-vendor.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "https": "node scripts/serve.mjs --https"
+  }
+}
